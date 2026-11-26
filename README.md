@@ -51,6 +51,8 @@ Removing apps is a good start, but it does **not** block the internet or prevent
 
 See [Family Link — get started](https://families.google.com/familylink/) and the [setup instructions](https://support.google.com/families/answer/7101025).
 
+The television write-up — what was disabled, what was left alone, and how to undo it — is [docs/google-tv.html](docs/google-tv.html).
+
 ---
 
 ## Tested devices
@@ -61,6 +63,7 @@ See [Family Link — get started](https://families.google.com/familylink/) and t
 | Samsung Galaxy S23 / S24 / S25 | — | 14 – 15 (One UI 6/7) | Research-based rules |
 | Google Pixel 8 / 9 | — | 14 – 16 | Research-based rules |
 | OnePlus 12 / 13 | — | 14 – 15 (OxygenOS 14/15) | Research-based rules |
+| TCL Smart TV Pro (Google TV) | G08_4K_US | 14 | **Verified** — `com.tcl.browser` and `com.google.android.youtube.tv` uninstalled for the user. Command output is in [sessions/2026-11-26-tcl-smart-tv-pro.md](sessions/2026-11-26-tcl-smart-tv-pro.md). See [docs/google-tv.html](docs/google-tv.html). |
 
 **Verified** means someone ran the tool against a real device and confirmed the results.
 **Research-based** means rules were added from community debloat guides but have not yet been tested on a physical device.

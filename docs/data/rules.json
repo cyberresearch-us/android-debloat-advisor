@@ -18,7 +18,12 @@
     "com.android.providers.contacts",
     "com.android.providers.media",
     "com.android.launcher3",
-    "com.android.inputmethod.latin"
+    "com.android.inputmethod.latin",
+    "com.google.android.apps.tv.launcherx",
+    "com.tcl.tv",
+    "com.tcl.tvinput",
+    "com.tcl.android.webview",
+    "com.tcl.systemserver"
   ],
   "categories": [
     {
@@ -1448,6 +1453,42 @@
         "org.chromium.webapk.aa3946418664f9661_v2",
         "com.hp.printercontrol",
         "com.hp.android.printservice"
+      ],
+      "prefixes": []
+    },
+    {
+      "id": "critical_google_tv",
+      "label": "Critical (Google TV / TCL)",
+      "defaultAction": "keep",
+      "reason": "Home screen, live TV, system server, and WebView on a Google TV. Disabling these can make the set look bricked. The dangerous package names are also locked in criticalPackages.",
+      "packages": [
+        "com.google.android.apps.tv.launcherx",
+        "com.google.android.apps.tv.dreamx",
+        "com.tcl.tv",
+        "com.tcl.tvinput",
+        "com.tcl.android.webview",
+        "com.tcl.systemserver",
+        "com.tcl.initsetup"
+      ],
+      "prefixes": []
+    },
+    {
+      "id": "google_tv_browser",
+      "label": "Google TV — open browser",
+      "defaultAction": "review",
+      "reason": "TCL Browser. On a TCL Smart TV Pro (Android 14, 2026-11-26), pm disable-user left it listed as Disabled, then pm uninstall --user 0 removed it from the installed list. The factory copy stayed. Restore with cmd package install-existing. The owner reported the home screen looked normal. Leave both WebView packages installed.",
+      "packages": [
+        "com.tcl.browser"
+      ],
+      "prefixes": []
+    },
+    {
+      "id": "google_tv_youtube",
+      "label": "Google TV — YouTube",
+      "defaultAction": "review",
+      "reason": "YouTube on TV. On a TCL Smart TV Pro (Android 14, 2026-11-26), pm uninstall --user 0 removed com.google.android.youtube.tv from the installed list. dumpsys reported User 0 installed=false. The owner reported the home screen looked normal. The launcher can still show a YouTube row. Restore with cmd package install-existing. This is not the YouTube TV live service (com.google.android.youtube.tvunplugged).",
+      "packages": [
+        "com.google.android.youtube.tv"
       ],
       "prefixes": []
     }

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Google TV — Android Package Advisor</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --text: #e7ecf3;
+      --muted: #8b9cb3;
+      --accent: #3d8bfd;
+      --danger: #f07178;
+      --ok: #7fd99a;
+      --warn: #ebc275;
+      --border: #2d3a4d;
+      --font: "Segoe UI", system-ui, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    header h1 { margin: 0 0 0.35rem; font-size: 1.35rem; font-weight: 650; }
+    header p { margin: 0; color: var(--muted); max-width: 46rem; }
+    main { padding: 1.25rem 1.5rem 3rem; max-width: 46rem; margin: 0 auto; }
+    a { color: var(--accent); }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    h2 { margin: 0 0 0.6rem; font-size: 1.05rem; }
+    p { margin: 0 0 0.75rem; }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: rgba(255,255,255,0.06);
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    ul, ol { margin: 0.25rem 0 0.75rem; padding-left: 1.2rem; color: var(--muted); }
+    li { margin-bottom: 0.35rem; }
+    li strong, p strong { color: var(--text); }
+    .callout {
+      color: var(--warn);
+      background: rgba(235, 194, 117, 0.08);
+      border: 1px solid rgba(235, 194, 117, 0.35);
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    footer {
+      padding: 1rem 1.5rem 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Google TV, same advisor</h1>
+    <p>
+      A parent-facing record of what we changed on a TCL Google TV, how to undo it,
+      and how it fits next to the phone tool.
+      <a href="index.html">Android Package Advisor</a>
+    </p>
+  </header>
+  <main>
+    <div class="callout">
+      <strong>Two apps were removed for this user.</strong>
+      The TCL Browser and YouTube on TV are no longer installed. The factory copies are still on the set.
+      The home screen, Settings, live TV, and WebView were left in place, and the owner reported nothing unexpected.
+      The Play Store and Prime Video were already disabled and were not changed.
+    </div>
+
+    <section>
+      <h2>The set</h2>
+      <p class="muted">Verified 26 November 2026 over wireless ADB. The TV asked for debugging permission and it was allowed.</p>
+      <ul>
+        <li><strong>Manufacturer:</strong> TCL</li>
+        <li><strong>Model:</strong> Smart TV Pro (<code>G08_4K_US</code>, device <code>G08</code>)</li>
+        <li><strong>Android:</strong> 14 (SDK 34)</li>
+        <li><strong>Build:</strong> <code>tcl9618-user 14 UTT2.250416.001</code></li>
+        <li><strong>Packages on the set:</strong> 150</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What changed</h2>
+      <p>
+        The Browser was first disabled. It stayed in the app list, marked disabled.
+        The shell reply was <code>Package com.tcl.browser new state: disabled-user</code>,
+        and the Play update’s user state was <code>enabled=3</code>.
+        After the set was turned back on, both apps were removed for this user:
+      </p>
+      <pre>adb -s SERIAL shell pm uninstall --user 0 com.tcl.browser
+Success
+
+adb -s SERIAL shell pm uninstall --user 0 com.google.android.youtube.tv
+Success</pre>
+      <p class="muted">
+        <code>pm list packages</code> then had no line for either package.
+        <code>pm list packages -u</code> still printed both, which is the factory copy.
+        YouTube’s <code>dumpsys</code> line was <code>User 0: installed=false</code>.
+        The full command output, including the failed attempt while the set was off, is in
+        <code>sessions/2026-11-26-tcl-smart-tv-pro.md</code>.
+      </p>
+      <p>Bring either one back:</p>
+      <pre>adb -s SERIAL shell cmd package install-existing com.tcl.browser
+adb -s SERIAL shell cmd package install-existing com.google.android.youtube.tv</pre>
+      <p class="muted">
+        <code>pm disable-user</code> is the milder command. It leaves the app listed as Disabled, and
+        <code>pm enable</code> turns it back on.
+        <code>scripts/disable-user-package.ps1</code> runs that milder command and refuses the home screen,
+        Settings, System UI, WebView, live TV, and the TCL system server.
+      </p>
+    </section>
+
+    <section>
+      <h2>What this does for a child</h2>
+      <p>The Browser is no longer installed for this user, so it is not an open web window on the set. YouTube on TV was removed the same way. The home screen can still show a YouTube row and offer to install it. That row comes from the launcher.</p>
+      <p>These were already disabled when we connected, and this session did not change them:</p>
+      <ul>
+        <li><code>com.android.vending</code> — Play Store</li>
+        <li><code>com.amazon.amazonvideo.livingroom</code> — Prime Video</li>
+      </ul>
+      <p>These stayed enabled, on purpose:</p>
+      <ul>
+        <li><strong>Pages inside other apps</strong>, because <code>com.google.android.webview</code> and <code>com.tcl.android.webview</code> stayed installed</li>
+        <li><strong>The Google TV home screen</strong> (<code>com.google.android.apps.tv.launcherx</code>)</li>
+        <li><strong>Live TV</strong> (<code>com.tcl.tv</code> and <code>com.tcl.tvinput</code>)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>The phone, already done</h2>
+      <p>
+        The same project was used on a Samsung Galaxy S10+ (SM-G975U1, Android 12).
+        Preinstalled apps were removed for that user with <code>pm uninstall -k --user 0</code>.
+        The files stayed on the phone. Anything that misbehaves comes back with:
+      </p>
+      <pre>adb shell cmd package install-existing PACKAGE</pre>
+      <p class="muted">
+        Camera, keyboard, DeX, OneDrive, and Office were kept on purpose.
+        Game Optimization Service was left installed and disabled. On the TV, disable-user was only the first step. The Browser and YouTube on TV were then removed for the user.
+        Personal apps that someone installed from the Play Store were not treated as bloatware.
+      </p>
+      <p>Paste a package list into the <a href="index.html">advisor</a> and review every suggestion before anything runs. On this TV, <code>com.tcl.browser</code> is marked <strong>review</strong>, not an automatic removal. The home screen, live TV, and WebView are locked so the tool cannot select them.</p>
+    </section>
+
+    <section>
+      <h2>Three layers for a home</h2>
+      <ol>
+        <li>
+          <strong>The device.</strong>
+          Disable or user-uninstall the open browser and unused preinstalls.
+          Leave the launcher, Settings, System UI, WebView, and live TV alone.
+          Keep wireless debugging on until you have confirmed the TV still behaves, then turn it off.
+        </li>
+        <li>
+          <strong>The Google account.</strong>
+          <a href="https://families.google.com/familylink/">Family Link</a> is the parental control:
+          a child account, approval before new installs, screen time, and web filters where Google offers them.
+          Removing apps does not stop a new install. Family Link does.
+        </li>
+        <li>
+          <strong>The home network.</strong>
+          A router can keep a TV reachable on the home LAN and still block its path to the internet.
+          That step is not done on this set yet.
+          The client “Block” switch in a UniFi controller is the wrong control for that job: it cuts the TV off from the computer that would undo a mistake.
+          Debugging stays useful only while the TV can still be reached inside the house.
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Left alone on this TV</h2>
+      <ul>
+        <li><code>com.google.android.apps.tv.launcherx</code> — Google TV home</li>
+        <li><code>com.android.tv.settings</code> and <code>com.android.systemui</code>. <code>pm path com.android.settings</code> printed nothing and exited 1. This set does not use that package name.</li>
+        <li><code>com.tcl.tv</code> and <code>com.tcl.tvinput</code> — live TV</li>
+        <li><code>com.google.android.webview</code> and <code>com.tcl.android.webview</code></li>
+        <li><code>com.android.vending</code> and <code>com.amazon.amazonvideo.livingroom</code> were already disabled. They were not turned back on and not touched.</li>
+      </ul>
+      <p class="muted">The owner checked the set after the two uninstalls and reported nothing unexpected. A full pass through the advisor can come later, one reviewed package at a time.</p>
+    </section>
+  </main>
+  <footer>
+    MIT · <a href="https://github.com/cyberresearch-us/android-debloat-advisor">Source on GitHub</a> ·
+    Not affiliated with Google or TCL
+  </footer>
+</body>
+</html>

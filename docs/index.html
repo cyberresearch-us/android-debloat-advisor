@@ -185,6 +185,7 @@
       Remove bloatware from Android phones — safely, with suggestions you review before anything runs.
       &nbsp;
       <a href="ai-prompt.html">Let an AI do it</a> &nbsp;·&nbsp;
+      <a href="google-tv.html">Google TV</a> &nbsp;·&nbsp;
       <a href="#parental">Parental controls</a>
     </p>
   </header>
@@ -193,6 +194,8 @@
       <strong>Safe and reversible.</strong> Commands generated here use <code>pm uninstall -k --user 0</code> which
       disables an app for your profile but keeps the file on the phone. Restore any time with
       <code>adb shell cmd package install-existing &lt;package&gt;</code>.
+      On a Google TV, <code>pm disable-user</code> leaves the app listed as Disabled. <code>pm uninstall --user 0</code> takes it off that list and <code>cmd package install-existing</code> brings it back.
+      <a href="google-tv.html">What we did on a TCL set</a>.
     </div>
 
     <section class="guide">
@@ -387,6 +390,8 @@
       <p style="color: var(--muted); font-size: 0.88rem; margin: 0 0 0.5rem;">
         Removing apps is a good start, but it does <strong style="color:var(--text);">not</strong> block the internet or prevent new installs.
         Pair this tool with <strong style="color:var(--text);">Google Family Link</strong> for app approval, web filtering, and screen time.
+        The same idea on a television, including the TCL Browser and YouTube we removed for the user, is written up on the
+        <a href="google-tv.html">Google TV page</a>.
       </p>
       <ol style="color: var(--muted); font-size: 0.85rem; line-height: 1.7; padding-left: 1.2rem;">
         <li>Set up a supervised child Google account in your family group.</li>
@@ -438,6 +443,12 @@
               <td>—</td>
               <td>14 – 15</td>
               <td><span class="badge review">Rules from research</span></td>
+            </tr>
+            <tr>
+              <td><a href="google-tv.html">TCL Smart TV Pro</a> (Google TV)</td>
+              <td>G08_4K_US</td>
+              <td>14</td>
+              <td><span class="badge keep">Verified</span> — browser and YouTube removed for the user</td>
             </tr>
           </tbody>
         </table>
